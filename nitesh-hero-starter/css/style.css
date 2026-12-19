@@ -1,4 +1,8 @@
 
+/* ==========================
+   GLOBAL CSS
+========================== */
+
 * {
   margin: 0;
   padding: 0;
@@ -10,7 +14,11 @@ body {
   color: #07111d;
 }
 
-/* Hero background */
+
+/* ==========================
+   HERO SECTION
+========================== */
+
 .hero {
   min-height: 100vh;
   position: relative;
@@ -24,23 +32,40 @@ body {
   padding: 45px 7% 60px;
 }
 
-/* Navbar */
+
+/* ==========================
+   NAVBAR
+========================== */
+
 .navbar {
-  width: min(100%, 820px);
-  min-height: 76px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 72px;
   margin: 0 auto;
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
 
-  padding: 10px 28px;
+  gap: 50px;
+  padding: 8px 30px;
 
   border: 1px solid rgba(255,255,255,.5);
   border-radius: 50px;
 
   background: rgba(220,238,248,.55);
   backdrop-filter: blur(15px);
+
+  position: relative;
+  z-index: 10;
+}
+
+/* Profile */
+
+.profile {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .profile img {
@@ -51,10 +76,12 @@ body {
   border: 2px solid white;
 }
 
+/* Navigation Links */
+
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 45px;
+  gap: 48px;
 }
 
 .nav-links a {
@@ -62,23 +89,59 @@ body {
   color: #07111d;
   font-size: 16px;
   font-weight: 600;
+  white-space: nowrap;
+  transition: color .3s ease;
 }
 
 .nav-links a:hover {
   color: #1a82d2;
 }
+/* Mobile Toggle */
 
-/* Hero content */
+.menu-toggle {
+  display: none;
+
+  width: 38px;
+  height: 38px;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+
+  width: 23px;
+  height: 2px;
+
+  margin: 5px auto;
+
+  background: #07111d;
+  border-radius: 5px;
+}
+
+
+/* ==========================
+   HERO CONTENT
+========================== */
+
 .hero-content {
   width: 60%;
   margin-top: 150px;
+
   position: relative;
   z-index: 2;
 }
 
+
+/* Intro */
+
 .intro {
   font-size: 22px;
   font-weight: 600;
+
   margin-bottom: 8px;
 }
 
@@ -86,13 +149,18 @@ body {
   color: #1426b9;
 }
 
-/* Main heading */
+
+/* Heading */
+
 h1 {
   font-family: "Caveat", cursive;
+
   font-size: clamp(65px, 7.5vw, 100px);
   line-height: 1;
+
   font-weight: 700;
   letter-spacing: -2px;
+
   margin-bottom: 24px;
   color: #000;
 }
@@ -101,9 +169,12 @@ h1 span {
   color: #20d9d0;
 }
 
+
 /* Description */
+
 .description {
   max-width: 500px;
+
   border-left: 3px solid #2539e9;
   padding-left: 16px;
 
@@ -111,18 +182,23 @@ h1 span {
   line-height: 1.7;
 }
 
-/* CTA */
+
+/* ==========================
+   HIRE ME CTA
+========================== */
+
 .hire-btn {
   display: inline-flex;
   align-items: center;
 
-  gap: 10px;
-  padding: 9px 12px 9px 16px;
+  gap: 9px;
 
+  padding: 8px 11px 8px 14px;
   margin-top: 30px;
 
-  background: white;
+  background: #fff;
   border-radius: 50px;
+
   text-decoration: none;
   color: #111;
 
@@ -133,29 +209,46 @@ h1 span {
   transform: translateY(-3px);
 }
 
+
+/* CTA Profile */
+
 .small-profile {
   width: 25px;
   height: 25px;
+
   border-radius: 50%;
   object-fit: cover;
 }
+
+
+/* CTA Text */
 
 .hire-text {
   font-size: 14px;
   font-weight: 700;
 }
 
+
+/* Divider */
+
 .divider {
   width: 1px;
   height: 25px;
+
   background: #ddd;
   margin: 0 3px;
 }
+
+
+/* Subtext */
 
 .hire-subtext {
   font-size: 12px;
   white-space: nowrap;
 }
+
+
+/* Arrow */
 
 .arrow {
   width: 30px;
@@ -165,11 +258,20 @@ h1 span {
   place-items: center;
 
   border-radius: 50%;
+
   background: #11b8ae;
   color: white;
+
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1;
 }
 
-/* Tablet */
+
+/* ==========================
+   TABLET RESPONSIVE
+========================== */
+
 @media (max-width: 900px) {
 
   .hero {
@@ -184,16 +286,26 @@ h1 span {
   .nav-links {
     gap: 25px;
   }
+
 }
 
-/* Mobile */
+
+/* ==========================
+   MOBILE RESPONSIVE
+========================== */
+
 @media (max-width: 640px) {
 
   .hero {
     min-height: 850px;
+
     padding: 20px 5%;
+
     background-position: 65% center;
   }
+
+
+  /* Navbar */
 
   .navbar {
     min-height: 60px;
@@ -205,26 +317,73 @@ h1 span {
     height: 38px;
   }
 
+
+  /* Mobile Toggle */
+
+  .menu-toggle {
+    display: block;
+    flex-shrink: 0;
+  }
+
+
+  /* Mobile Navigation */
+
   .nav-links {
-    gap: 14px;
+    display: none;
+
+    position: absolute;
+
+    top: 70px;
+    left: 0;
+
+    width: 100%;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 22px;
+
+    padding: 25px;
+
+    background: rgba(220,238,248,.95);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 25px;
+  }
+
+  .nav-links.open {
+    display: flex;
   }
 
   .nav-links a {
-    font-size: 11px;
+    font-size: 15px;
   }
+
+
+  /* Hero Content */
 
   .hero-content {
     width: 100%;
     margin-top: 100px;
   }
 
+
+  /* Heading */
+
   h1 {
     font-size: 65px;
   }
 
+
+  /* Description */
+
   .description {
     font-size: 15px;
   }
+
+
+  /* CTA */
 
   .hire-subtext {
     font-size: 9px;
@@ -233,7 +392,13 @@ h1 span {
   .hire-text {
     font-size: 12px;
   }
+
 }
+
+
+/* ==========================
+   SMALL MOBILE
+========================== */
 
 @media (max-width: 380px) {
 
