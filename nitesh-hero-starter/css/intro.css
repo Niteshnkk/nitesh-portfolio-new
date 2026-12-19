@@ -1,0 +1,57 @@
+/* Independent intro: no changes to existing portfolio CSS. */
+#portfolio-intro {
+  --ink: #07111d;
+  --aqua: #20d9d0;
+  --paper: #f0f8f8;
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 4vw, 54px);
+  isolation: isolate; overflow: hidden;
+  background: var(--paper); color: var(--ink);
+  font: 500 14px/1.4 Inter, system-ui, sans-serif;
+  transition: background .55s ease, color .55s ease, clip-path .75s cubic-bezier(.77,0,.18,1);
+  clip-path: inset(0);
+}
+#portfolio-intro *, #portfolio-intro *::before, #portfolio-intro *::after { box-sizing: border-box; }
+#portfolio-intro[data-scene="1"] { background:#07111d; color:#f0f8f8; }
+#portfolio-intro[data-scene="2"] { background:#087f80; color:#fff; }
+#portfolio-intro[data-scene="3"] { background:#e9f6f6; color:var(--ink); }
+#portfolio-intro.pi-closing { clip-path: inset(0 0 100% 0); pointer-events:none; }
+#portfolio-intro .pi-top, #portfolio-intro .pi-bottom {display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2;}
+#portfolio-intro .pi-brand {font-size:14px;font-weight:800;letter-spacing:.04em;}
+#portfolio-intro .pi-skip {appearance:none;background:transparent;border:1px solid currentColor;border-radius:100px;color:inherit;font:inherit;font-size:12px;padding:9px 15px;cursor:pointer;}
+#portfolio-intro .pi-skip:focus-visible {outline:3px solid var(--aqua);outline-offset:4px;}
+#portfolio-intro .pi-stage {position:relative;display:grid;place-items:center;min-height:0;}
+#portfolio-intro .pi-scene {display:none;position:absolute;inset:0;place-items:center;text-align:center;}
+#portfolio-intro .pi-scene.pi-active {display:grid;}
+#portfolio-intro .pi-center {display:grid;justify-items:center;gap:clamp(10px,2vw,22px);width:100%;max-width:1000px;}
+#portfolio-intro .pi-big {font-size:clamp(48px,12vw,174px);line-height:.92;font-weight:850;letter-spacing:-.075em;margin:0;}
+#portfolio-intro .pi-accent {color:var(--aqua);}
+#portfolio-intro .pi-frame {position:relative;padding:clamp(14px,2vw,28px) clamp(22px,4vw,64px);border:1.5px solid #087f80;}
+#portfolio-intro .pi-frame .pi-big {display:flex;overflow:hidden;}
+#portfolio-intro .pi-letter {display:inline-block;opacity:0;transform:translateY(110%);animation:pi-letter .55s cubic-bezier(.18,.78,.2,1) both;animation-delay:calc(var(--i)*75ms);}
+#portfolio-intro .pi-handle {position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid #087f80;}
+#portfolio-intro .pi-handle:nth-of-type(1){top:-5px;left:-5px;}
+#portfolio-intro .pi-handle:nth-of-type(2){top:-5px;right:-5px;}
+#portfolio-intro .pi-handle:nth-of-type(3){bottom:-5px;left:-5px;}
+#portfolio-intro .pi-handle:nth-of-type(4){bottom:-5px;right:-5px;}
+#portfolio-intro .pi-frame::after {content:"Nitesh";position:absolute;right:-8px;bottom:-36px;background:#087f80;color:white;padding:4px 9px;border-radius:4px;font-size:11px;animation:pi-in .55s .4s both;}
+#portfolio-intro .pi-kicker {font-size:clamp(10px,1.5vw,15px);font-weight:650;letter-spacing:.23em;text-transform:uppercase;margin:0;}
+#portfolio-intro .pi-portrait {position:relative;width:clamp(86px,16vh,150px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#153e47;color:var(--aqua);font-size:clamp(35px,6vw,66px);font-weight:750;box-shadow:0 0 0 2px var(--aqua),0 0 0 10px #20d9d020;animation:pi-portrait .8s both;}
+#portfolio-intro .pi-portrait img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+#portfolio-intro .pi-name {animation:pi-in .65s .2s both;}
+#portfolio-intro .pi-role {animation:pi-in .65s .43s both;}
+#portfolio-intro .pi-skill {font-size:clamp(44px,10vw,130px);font-weight:800;letter-spacing:-.06em;line-height:1;margin:0;animation:pi-in .55s both;}
+#portfolio-intro .pi-tags {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+#portfolio-intro .pi-tags span {border:1px solid #ffffff90;border-radius:99px;padding:9px 16px;font-size:clamp(12px,1.7vw,17px);animation:pi-in .55s both;animation-delay:calc(var(--i)*100ms + 150ms);}
+#portfolio-intro .pi-final {font-size:clamp(39px,7vw,96px);letter-spacing:-.06em;line-height:1.02;font-weight:800;margin:0;animation:pi-in .7s both;}
+#portfolio-intro .pi-final-sub {font-size:clamp(20px,4vw,48px);letter-spacing:-.04em;color:#087f80;animation:pi-in .6s .22s both;margin:0;}
+#portfolio-intro .pi-track {height:3px;background:currentColor;opacity:.16;position:absolute;bottom:0;left:0;right:0;}
+#portfolio-intro .pi-progress {position:absolute;bottom:0;left:0;height:3px;background:var(--aqua);transform-origin:left;transform:scaleX(0);width:100%;animation:pi-progress 7.8s linear forwards;}
+#portfolio-intro .pi-bottom {font-size:11px;letter-spacing:.12em;text-transform:uppercase;}
+@keyframes pi-letter{to{opacity:1;transform:translateY(0)}}
+@keyframes pi-in{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes pi-portrait{from{opacity:0;clip-path:inset(0 0 100% 0);transform:scale(.85)}to{opacity:1;clip-path:inset(0);transform:scale(1)}}
+@keyframes pi-progress{to{transform:scaleX(1)}}
+@media(max-width:480px){#portfolio-intro .pi-kicker{letter-spacing:.12em;}#portfolio-intro .pi-tags span{padding:7px 11px;}#portfolio-intro .pi-bottom{font-size:10px;}}
+@media(prefers-reduced-motion:reduce){#portfolio-intro{display:none!important;}}
