@@ -47,7 +47,7 @@
 #portfolio-intro .pi-final {font-size:clamp(39px,7vw,96px);letter-spacing:-.06em;line-height:1.02;font-weight:800;margin:0;animation:pi-in .7s both;}
 #portfolio-intro .pi-final-sub {font-size:clamp(20px,4vw,48px);letter-spacing:-.04em;color:#087f80;animation:pi-in .6s .22s both;margin:0;}
 #portfolio-intro .pi-track {height:3px;background:currentColor;opacity:.16;position:absolute;bottom:0;left:0;right:0;}
-#portfolio-intro .pi-progress {position:absolute;bottom:0;left:0;height:3px;background:var(--aqua);transform-origin:left;transform:scaleX(0);width:100%;animation:pi-progress 7.8s linear forwards;}
+#portfolio-intro .pi-progress {position:absolute;bottom:0;left:0;height:3px;background:var(--aqua);transform-origin:left;transform:scaleX(0);width:100%;animation:pi-progress 19.4s linear forwards;}
 #portfolio-intro .pi-bottom {font-size:11px;letter-spacing:.12em;text-transform:uppercase;}
 @keyframes pi-letter{to{opacity:1;transform:translateY(0)}}
 @keyframes pi-in{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
@@ -55,3 +55,31 @@
 @keyframes pi-progress{to{transform:scaleX(1)}}
 @media(max-width:480px){#portfolio-intro .pi-kicker{letter-spacing:.12em;}#portfolio-intro .pi-tags span{padding:7px 11px;}#portfolio-intro .pi-bottom{font-size:10px;}}
 @media(prefers-reduced-motion:reduce){#portfolio-intro{display:none!important;}}
+
+/* Extended 20-second cinematic sequence */
+#portfolio-intro .pi-controls{display:flex;gap:8px;align-items:center}
+#portfolio-intro[data-scene="1"]{background:#e4f2f2;color:#07111d}
+#portfolio-intro[data-scene="2"]{background:#07111d;color:#f0f8f8}
+#portfolio-intro[data-scene="3"]{background:#f0f8f8;color:#07111d}
+#portfolio-intro[data-scene="4"]{background:#07111d;color:#fff}
+#portfolio-intro[data-scene="5"]{background:#087f80;color:#fff}
+#portfolio-intro[data-scene="6"]{background:#e9f6f6;color:#07111d}
+#portfolio-intro[data-scene="7"]{background:#e9f6f6;color:#07111d}
+#portfolio-intro .pi-outline{position:relative;border-radius:50%;padding:14px;border:2px dashed #087f80;animation:pi-ring 1s ease both}
+#portfolio-intro .pi-outline .pi-portrait{width:clamp(130px,35vh,300px);animation:pi-portrait 1.15s .8s both;box-shadow:none}
+#portfolio-intro .pi-point{position:absolute;background:#fff;border:1px solid #087f80;width:8px;height:8px}
+#portfolio-intro .pi-point-a{top:-5px;left:50%}#portfolio-intro .pi-point-b{bottom:-5px;left:50%}#portfolio-intro .pi-point-c{left:-5px;top:50%}#portfolio-intro .pi-point-d{right:-5px;top:50%}
+@keyframes pi-ring{from{clip-path:inset(0 100% 0 0);transform:rotate(-24deg)}to{clip-path:inset(-10px);transform:rotate(0)}}
+#portfolio-intro .pi-toggle{width:clamp(170px,28vw,300px);height:clamp(82px,13vw,140px);border-radius:100px;background:#20d9d0;padding:8px;position:relative;animation:pi-in .4s both}
+#portfolio-intro .pi-knob{height:100%;aspect-ratio:1;border-radius:50%;background:white;animation:pi-switch .7s .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pi-switch{from{transform:translateX(0)}to{transform:translateX(clamp(88px,15vw,160px))}}
+#portfolio-intro .pi-skill-window{width:100%;height:1.18em;overflow:hidden;font-size:clamp(42px,9vw,118px);line-height:1.18;font-weight:800;letter-spacing:-.065em}
+#portfolio-intro .pi-skill-stack{animation:pi-words 3s ease both}
+#portfolio-intro .pi-skill-stack>div{height:1.18em;white-space:nowrap}
+@keyframes pi-words{0%,27%{transform:translateY(0)}34%,60%{transform:translateY(-1.18em)}67%,100%{transform:translateY(-2.36em)}}
+#portfolio-intro .pi-process{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1vw,18px);flex-wrap:wrap}
+#portfolio-intro .pi-process span{border:1px solid #087f80;border-radius:100px;font-size:clamp(13px,2.2vw,34px);padding:clamp(9px,1.7vw,23px);font-weight:650;animation:pi-process-in .55s both;animation-delay:calc(var(--i)*.35s)}
+#portfolio-intro .pi-process b{color:#087f80;font-size:clamp(12px,2vw,25px)}
+@keyframes pi-process-in{from{opacity:.1;transform:translateY(20px);background:#087f80;color:white}to{opacity:1;transform:translateY(0);background:transparent}}
+#portfolio-intro .pi-final-sub{font-size:clamp(20px,3.5vw,42px)}
+@media(max-width:480px){#portfolio-intro .pi-controls{gap:5px}#portfolio-intro .pi-skip{padding:8px 10px;font-size:11px}#portfolio-intro .pi-process{max-width:330px}#portfolio-intro .pi-skill-window{font-size:clamp(35px,9.5vw,48px)}}
