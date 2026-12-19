@@ -83,3 +83,37 @@
 @keyframes pi-process-in{from{opacity:.1;transform:translateY(20px);background:#087f80;color:white}to{opacity:1;transform:translateY(0);background:transparent}}
 #portfolio-intro .pi-final-sub{font-size:clamp(20px,3.5vw,42px)}
 @media(max-width:480px){#portfolio-intro .pi-controls{gap:5px}#portfolio-intro .pi-skip{padding:8px 10px;font-size:11px}#portfolio-intro .pi-process{max-width:330px}#portfolio-intro .pi-skill-window{font-size:clamp(35px,9.5vw,48px)}}
+
+/* V3 portrait: separate ring from the image clipping mask. */
+#portfolio-intro{outline:none}
+#portfolio-intro .pi-avatar-frame{
+  width:clamp(112px,20vh,174px);
+  aspect-ratio:1; border:2px solid #20d9d0;
+  border-radius:50%; padding:5px; flex:none;
+  background:transparent; overflow:visible;
+  box-shadow:none; animation:pi-in .62s both;
+}
+#portfolio-intro .pi-avatar-mask{
+  width:100%; height:100%; position:relative; display:grid; place-items:center;
+  overflow:hidden; border-radius:50%; background:#153e47;
+  color:#20d9d0; font-weight:800; font-size:clamp(30px,6vw,60px);
+}
+#portfolio-intro .pi-avatar-mask img{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  max-width:none;object-fit:cover;object-position:50% 42%;
+  border-radius:50%;border:0;box-shadow:none;transform:none;
+}
+#portfolio-intro[data-scene="2"] .pi-big{font-size:clamp(46px,11vw,145px);}
+#portfolio-intro .pi-drawing{width:min(50vh,80vw,420px);aspect-ratio:1;position:relative;}
+#portfolio-intro .pi-drawing svg{width:100%;height:100%;display:block;overflow:visible;}
+#portfolio-intro .pi-draw-path,#portfolio-intro .pi-draw-detail{stroke:#087f80;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round;fill:none;stroke-dasharray:1;stroke-dashoffset:1;}
+#portfolio-intro .pi-draw-path{animation:pi-draw 1.9s linear forwards;}
+#portfolio-intro .pi-draw-detail{animation:pi-draw .7s 1.25s ease forwards;}
+#portfolio-intro .pi-silhouette-fill{fill:#07111d;opacity:0;animation:pi-fill .45s 2.2s forwards;}
+#portfolio-intro .pi-anchor-points{opacity:0;animation:pi-in .5s .7s both,pi-fade .25s 2.1s forwards;}
+#portfolio-intro .pi-pen{animation:pi-fade .25s 1.95s forwards;}
+@keyframes pi-draw{to{stroke-dashoffset:0}}
+@keyframes pi-fill{to{opacity:.94}}
+@keyframes pi-fade{to{opacity:0}}
+#portfolio-intro .pi-skip:focus:not(:focus-visible){outline:none;}
+@media(max-width:480px){#portfolio-intro .pi-avatar-frame{width:122px;padding:4px}#portfolio-intro .pi-drawing{width:min(50vh,78vw)}}
